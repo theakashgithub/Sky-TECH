@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKY TECH - Your Technology Partner | Kanpur</title>
+    <meta name="description" content="SKY TECH provides affordable mobile app development, website development, and IT solutions for small businesses in Kanpur. Founded by Akash Prajapati.">
+    <meta name="keywords" content="web development Kanpur, app development, IT solutions, small business technology, SKY TECH">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Default Sky Theme */
+            --primary-color: #1e40af;
+            --secondary-color: #3b82f6;
+            --accent-color: #60a5fa;
+            --bg-gradient: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --primary-rgb: 30, 64, 175;
+        }
+        
+        /* Weather-based themes */
+        .sunny-theme {
+            --primary-color: #f59e0b;
+            --secondary-color: #f97316;
+            --accent-color: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #fbbf24 100%);
+            --primary-rgb: 245, 158, 11;
+        }
+        
+        .rainy-theme {
+            --primary-color: #1f2937;
+            --secondary-color: #374151;
+            --accent-color: #6b7280;
+            --bg-gradient: linear-gradient(135deg, #1f2937 0%, #374151 50%, #6b7280 100%);
+            --primary-rgb: 31, 41, 55;
+        }
+        
+        .winter-theme {
+            --primary-color: #0ea5e9;
+            --secondary-color: #0284c7;
+            --accent-color: #38bdf8;
+            --bg-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #38bdf8 100%);
+            --primary-rgb: 14, 165, 233;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        header {
+            background: var(--bg-gradient);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: slideInDown 0.8s ease-out;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        header:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--white);
+            animation: logoGlow 2s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            animation: slideInRight 1s ease-out 0.5s both;
+        }
+        
+        .nav-links li {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.3s ease;
+            border-radius: 25px;
+        }
+        
+        .nav-links a:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-links a:hover::before {
+            left: 0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            color: var(--white);
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100"><path d="M0,50 Q250,0 500,50 T1000,50 V100 H0 Z" fill="rgba(255,255,255,0.1)"/></svg>') no-repeat center bottom;
+            background-size: cover;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Weather Status */
+        .weather-status {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--white);
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--bg-light);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .member-photo {
+            width: 100px;
+            height: 100px;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: var(--bg-gradient);
+            color: var(--white);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-method {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .contact-method a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .contact-method a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .weather-status {
+                position: static;
+                margin: 1rem 2rem;
+                text-align: center;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Header Animations */
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes logoGlow {
+            from {
+                text-shadow: 0 0 5px rgba(255,255,255,0.3);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(255,255,255,0.6), 0 0 25px rgba(255,255,255,0.3);
+            }
+        }
+        
+        /* Click Animation Effects */
+        @keyframes clickRipple {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 200px;
+                height: 200px;
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pageShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+        
+        @keyframes colorWave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 5px rgba(var(--primary-rgb), 0.3);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.6), 0 0 30px rgba(var(--primary-rgb), 0.3);
+                transform: scale(1.02);
+            }
+        }
+        
+        /* Click Effect Styles */
+        .click-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
+            animation: clickRipple 0.6s ease-out forwards;
+        }
+        
+        .page-clicked {
+            animation: pageShake 0.3s ease-in-out;
+        }
+        
+        .glow-effect {
+            animation: pulseGlow 0.8s ease-in-out;
+        }
+        
+        /* Pricing Badge */
+        .price-badge {
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-status" id="weatherStatus">
+        <span class="loading"></span> Loading weather...
+    </div>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">SKY TECH</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>SKY TECH</h1>
+            <p>Your Technology Partner for Digital Growth</p>
+            <p>Affordable IT Solutions for Small & Medium Businesses in Kanpur</p>
+            <a href="#contact" class="cta-button">Get Started Today</a>
+            <div class="price-badge">Cheapest Rates Guaranteed!</div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Mobile App Development</h3>
+                    <p>Custom mobile applications for Android and iOS platforms to help your business reach customers on the go.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Website Development</h3>
+                    <p>Professional websites and web applications that showcase your business and drive growth.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛒</div>
+                    <h3>E-commerce Solutions</h3>
+                    <p>Complete online store solutions for restaurants, retail, and businesses to sell products online.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Digital Marketing & SEO</h3>
+                    <p>Boost your online presence and reach more customers with our digital marketing strategies.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Software Maintenance</h3>
+                    <p>Ongoing support and maintenance for your digital platforms to ensure smooth operations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🗄️</div>
+                    <h3>Database Management</h3>
+                    <p>Secure and efficient database solutions for your business data management needs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⛓️</div>
+                    <h3>Blockchain Solutions</h3>
+                    <p>Cutting-edge blockchain technology for secure and transparent business operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About SKY TECH</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; color: var(--text-light);">
+                Founded by B.Tech Computer Science student Akash Prajapati, SKY TECH specializes in providing affordable technology solutions for small and medium businesses. We serve restaurants, retail stores, healthcare facilities, hotels, schools, coaching centers, and startups across small cities and towns.
+            </p>
+            
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Our Team</h3>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">AP</div>
+                    <h3>Akash Prajapati</h3>
+                    <p>Founder & CEO</p>
+                    <p>B.Tech Computer Science (2026 Batch)</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">DK</div>
+                    <h3>Divyanshu Kothari</h3>
+                    <p>Team Member</p>
+                    <p>Technology Specialist</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">V</div>
+                    <h3>Vikas</h3>
+                    <p>Team Member</p>
+                    <p>Development Expert</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Contact SKY TECH</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem;">
+                Ready to transform your business with technology? Get in touch with us today!<br>
+                <strong>Special Offer: First Come, First Served Basis!</strong>
+            </p>
+            
+            <div class="contact-grid">
+                <div class="contact-method">
+                    <div class="contact-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/919129762962" target="_blank">+91 9129762962</a><br>
+                    <a href="https://wa.me/919555915295" target="_blank">+91 9555915295</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:theskytechknp@gmail.com">theskytechknp@gmail.com</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Kanpur, Uttar Pradesh<br>Serving Small Cities & Towns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 SKY TECH. All rights reserved. | Affordable IT Solutions for Everyone</p>
+            <p>Founded by Akash Prajapati | B.Tech Computer Science 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Weather-based theme system
+        class WeatherThemeManager {
+            constructor() {
+                this.apiKey = ''; // We'll use a free service that doesn't require API key
+                this.init();
+            }
+            
+            async init() {
+                try {
+                    await this.getUserLocation();
+                } catch (error) {
+                    console.log('Location access denied, using default theme');
+                    this.updateWeatherStatus('📍 Location access denied - Using default sky theme');
+                }
+            }
+            
+            getUserLocation() {
+                return new Promise((resolve, reject) => {
+                    if (!navigator.geolocation) {
+                        reject('Geolocation not supported');
+                        return;
+                    }
+                    
+                    navigator.geolocation.getCurrentPosition(
+                        position => {
+                            const { latitude, longitude } = position.coords;
+                            this.getWeatherData(latitude, longitude);
+                            resolve();
+                        },
+                        error => reject(error),
+                        { timeout: 10000 }
+                    );
+                });
+            }
+            
+            async getWeatherData(lat, lon) {
+                try {
+                    // Using a free weather service
+                    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                    const data = await response.json();
+                    
+                    if (data.current_weather) {
+                        this.applyWeatherTheme(data.current_weather);
+                    } else {
+                        this.updateWeatherStatus('🌤️ Weather data unavailable - Using default theme');
+                    }
+                } catch (error) {
+                    console.error('Weather fetch error:', error);
+                    this.updateWeatherStatus('🌤️ Weather service unavailable - Using default theme');
+                }
+            }
+            
+            applyWeatherTheme(weather) {
+                const { temperature, weathercode, is_day } = weather;
+                let theme = '';
+                let statusText = '';
+                
+                // Determine theme based on weather conditions
+                if (weathercode >= 61 && weathercode <= 67) { // Rain codes
+                    theme = 'rainy-theme';
+                    statusText = `🌧️ Rainy weather detected - Rainy theme active`;
+                } else if (weathercode >= 71 && weathercode <= 77) { // Snow codes
+                    theme = 'winter-theme';
+                    statusText = `❄️ Winter weather detected - Winter theme active`;
+                } else if (temperature > 25 && is_day) { // Hot and sunny
+                    theme = 'sunny-theme';
+                    statusText = `☀️ Sunny weather detected - Sunny theme active`;
+                } else {
+                    theme = ''; // Default sky theme
+                    statusText = `🌤️ Clear skies detected - Sky theme active`;
+                }
+                
+                // Apply theme
+                document.body.className = theme;
+                this.updateWeatherStatus(statusText);
+                
+                // Add smooth transition
+                document.body.style.transition = 'all 0.5s ease-in-out';
+            }
+            
+            updateWeatherStatus(text) {
+                const statusElement = document.getElementById('weatherStatus');
+                if (statusElement) {
+                    statusElement.innerHTML = text;
+                }
+            }
+        }
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Initialize weather theme manager
+        const weatherManager = new WeatherThemeManager();
+        
+        // Enhanced Click Animation System
+        class ClickAnimationManager {
+            constructor() {
+                this.init();
+            }
+            
+            init() {
+                // Add click listener to entire document
+                document.addEventListener('click', (e) => {
+                    this.createRippleEffect(e);
+                    this.addPageShake();
+                    this.addGlowEffect(e.target);
+                });
+                
+                // Add special effects for different elements
+                this.addSpecialEffects();
+            }
+            
+            createRippleEffect(e) {
+                const ripple = document.createElement('div');
+                ripple.className = 'click-ripple';
+                
+                const rect = document.body.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ripple.style.left = (x - 100) + 'px';
+                ripple.style.top = (y - 100) + 'px';
+                ripple.style.position = 'fixed';
+                ripple.style.zIndex = '9999';
+                
+                document.body.appendChild(ripple);
+                
+                // Remove ripple after animation
+                setTimeout(() => {
+                    if (ripple.parentNode) {
+                        ripple.parentNode.removeChild(ripple);
+                    }
+                }, 600);
+            }
+            
+            addPageShake() {
+                document.body.classList.add('page-clicked');
+                setTimeout(() => {
+                    document.body.classList.remove('page-clicked');
+                }, 300);
+            }
+            
+            addGlowEffect(target) {
+                // Add glow to clickable elements
+                if (target.tagName === 'A' || target.tagName === 'BUTTON' || 
+                    target.classList.contains('service-card') || 
+                    target.classList.contains('team-member') ||
+                    target.classList.contains('contact-method')) {
+                    
+                    target.classList.add('glow-effect');
+                    setTimeout(() => {
+                        target.classList.remove('glow-effect');
+                    }, 800);
+                }
+            }
+            
+            addSpecialEffects() {
+                // Logo click effect
+                const logo = document.querySelector('.logo');
+                logo.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    logo.style.animation = 'none';
+                    setTimeout(() => {
+                        logo.style.animation = 'logoGlow 2s ease-in-out infinite alternate';
+                    }, 100);
+                    
+                    // Add rainbow effect
+                    logo.style.background = 'linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)';
+                    logo.style.backgroundSize = '300% 300%';
+                    logo.style.backgroundClip = 'text';
+                    logo.style.webkitBackgroundClip = 'text';
+                    logo.style.color = 'transparent';
+                    logo.style.animation = 'colorWave 1s ease-in-out';
+                    
+                    setTimeout(() => {
+                        logo.style.background = 'none';
+                        logo.style.color = 'var(--white)';
+                        logo.style.animation = 'logoGlow 2s ease-in-out infinite alternate';
+                    }, 1000);
+                });
+                
+                // Service cards enhanced hover
+                document.querySelectorAll('.service-card').forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        card.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,1) 100%)';
+                    });
+                    
+                    card.addEventListener('mouseleave', () => {
+                        card.style.background = 'var(--white)';
+                    });
+                });
+                
+                // CTA button enhanced effect
+                const ctaButton = document.querySelector('.cta-button');
+                ctaButton.addEventListener('mouseenter', () => {
+                    ctaButton.style.background = 'linear-gradient(45deg, #ffffff, #f0f0f0)';
+                    ctaButton.style.backgroundSize = '200% 200%';
+                    ctaButton.style.animation = 'colorWave 2s ease-in-out infinite';
+                });
+                
+                ctaButton.addEventListener('mouseleave', () => {
+                    ctaButton.style.background = 'var(--white)';
+                    ctaButton.style.animation = 'none';
+                });
+            }
+        }
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(' + getComputedStyle(document.documentElement).getPropertyValue('--primary-color').match(/\d+/g).join(',') + ', 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = getComputedStyle(document.documentElement).getPropertyValue('--bg-gradient');
+                header.style.backdropFilter = 'none';
+            }
+        });
+        
+        // Initialize click animation manager
+        const clickManager = new ClickAnimationManager();
+        
+        // Add loading animation to CTA button
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            if (this.getAttribute('href') === '#contact') {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                    document.querySelector('#contact').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
